@@ -5,6 +5,7 @@
   const submit = form.querySelector('[type="submit"]');
   const portfolioLink = document.querySelector('#applicant-link');
   const portfolioFiles = document.querySelector('#applicant-files');
+  const cvLink = document.querySelector('#applicant-cv-link');
   const cvFiles = document.querySelector('#applicant-cv');
   const fileSummary = document.querySelector('#file-summary');
   const meetingSlots = document.querySelector('#meeting-slots');
@@ -70,14 +71,17 @@
     const files = [...portfolioFiles.files];
     const cvs = [...cvFiles.files];
     const bytes = [...files, ...cvs].reduce((sum, file) => sum + file.size, 0);
-    portfolioLink.setCustomValidity(portfolioLink.value.trim() || files.length ? '' : '포트폴리오 링크를 입력하거나 파일을 첨부해 주세요.');
-    if (portfolioLink.value.trim() && !/^https?:\/\//i.test(portfolioLink.value.trim())) portfolioLink.setCustomValidity('http:// 또는 https://로 시작하는 열람 가능한 링크를 입력해 주세요.');
+    for (const [link, attachments, label] of [[portfolioLink, files, '포트폴리오'], [cvLink, cvs, 'CV']]) {
+      link.required = attachments.length === 0;
+      link.setCustomValidity(link.value.trim() || attachments.length ? '' : label + ' 링크를 입력하거나 파일을 첨부해 주세요.');
+      if (link.value.trim() && !/^https?:\/\//i.test(link.value.trim())) link.setCustomValidity('http:// 또는 https://로 시작하는 열람 가능한 링크를 입력해 주세요.');
+    }
     portfolioFiles.setCustomValidity(''); cvFiles.setCustomValidity('');
     if (bytes > 10000000) (cvs.length ? cvFiles : portfolioFiles).setCustomValidity('포트폴리오와 CV 첨부 합계는 10 MB까지입니다. 큰 파일은 링크로 보내주세요.');
     fileSummary.textContent = files.length ? files.map(file => file.name).join(', ') + ' · ' + (files.reduce((sum, file) => sum + file.size, 0) / 1000000).toFixed(2) + ' MB' : '';
     document.querySelector('#cv-summary').textContent = cvs.map(file => file.name).join(', ');
   }
-  portfolioFiles.addEventListener('change', syncPortfolio); cvFiles.addEventListener('change', syncPortfolio); portfolioLink.addEventListener('input', syncPortfolio);
+  portfolioFiles.addEventListener('change', syncPortfolio); cvFiles.addEventListener('change', syncPortfolio); portfolioLink.addEventListener('input', syncPortfolio); cvLink.addEventListener('input', syncPortfolio);
   syncPortfolio();
   form.addEventListener('formdata', event => {
     // Separate file fields preserve every attachment with the provider's native upload support.
@@ -86,8 +90,32 @@
     [...portfolioFiles.files].forEach((file, index) => event.formData.append('attachment_portfolio_' + (index + 1), file, file.name));
     [...cvFiles.files].forEach((file, index) => event.formData.append('attachment_cv_' + (index + 1), file, file.name));
   });
-  const requiredText = [...form.querySelectorAll('input[required]:not([type="checkbox"]), textarea[required]')];
+  const requiredText = [...form.querySelectorAll('input[required]:not([type="checkbox"]), textarea[required]')].filter(field => field !== portfolioLink && field !== cvLink);
   requiredText.forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
+  // Keep errors visible beside the field after native validation focuses it.
+  form.addEventListener('invalid', event => {
+    const field = event.target;
+    if (!field.id || field.classList.contains('meeting-slot')) return;
+    const errorId = field.id + '-error';
+    let error = document.getElementById(errorId);
+    if (!error) {
+      error = document.createElement('p'); error.id = errorId; error.className = 'field-error';
+      error.setAttribute('aria-live', 'polite'); field.insertAdjacentElement('afterend', error);
+      field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), errorId].filter(Boolean).join(' '));
+    }
+    error.textContent = field.validationMessage;
+    field.setAttribute('aria-invalid', 'true');
+  }, true);
+  function clearResolvedErrors() {
+    form.querySelectorAll('[aria-invalid="true"]').forEach(field => {
+      if (field.validity.valid) {
+        field.removeAttribute('aria-invalid');
+        const error = document.getElementById(field.id + '-error'); if (error) error.textContent = '';
+      }
+    });
+  }
+  form.addEventListener('input', clearResolvedErrors);
+  form.addEventListener('change', clearResolvedErrors);
   document.querySelector('#applicant-education').addEventListener('change', event => {
     const semester = document.querySelector('#applicant-semester');
     if (['졸업', '해당 없음'].includes(event.target.value) && !semester.value.trim()) semester.value = '해당 없음';
