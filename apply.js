@@ -11,7 +11,8 @@
   const meetingSlots = document.querySelector('#meeting-slots');
   const meetingSelection = document.querySelector('#meeting-selection');
   const meetingError = document.querySelector('#meeting-error');
-  const postedOn = document.querySelector('#opening-date').dateTime;
+  // Rolling window: always today (Korea time) plus the next 13 days.
+  const postedOn = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const slotOptions = [10, 11, 13, 14, 15, 16, 17, 18, 19, 20].map(hour => {
     const start = String(hour).padStart(2, '0') + ':00';
     const end = String(hour + 1).padStart(2, '0') + ':00';
