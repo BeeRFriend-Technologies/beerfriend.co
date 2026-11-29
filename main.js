@@ -3,7 +3,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wide = matchMedia('(min-width: 961px)');
   const root = document.documentElement;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -45,10 +44,9 @@
     requestAnimationFrame(step);
   };
 
-  /* scroll-linked: header, progress, hero tilt, pinned gallery, film scale */
+  /* scroll-linked: header, progress, film scale */
   const header = $('.site-header'), progress = $('.progress');
-  const shot = $('[data-shot] img'), film = $('[data-scrub]');
-  const gallery = $('.screens'), track = $('.screens-track');
+  const film = $('[data-scrub]');
   let ticking = false;
   function onScroll() {
     ticking = false;
@@ -56,20 +54,21 @@
     header?.classList.toggle('is-scrolled', scrollY > 12);
     progress?.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
     if (reduced) return;
-    if (shot) { const p = clamp(scrollY / (innerHeight * .7)); shot.style.setProperty('--tilt', (22 * (1 - p)).toFixed(2) + 'deg'); shot.style.setProperty('--sc', (.94 + .06 * p).toFixed(3)); }
     if (film) { const r = film.getBoundingClientRect(); film.style.setProperty('--fs', (.92 + .08 * clamp((innerHeight - r.top) / innerHeight)).toFixed(3)); }
-    if (gallery && track && wide.matches) {
-      const r = gallery.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - innerHeight));
-      const distance = track.scrollWidth - innerWidth + 48;
-      track.style.setProperty('--x', (-distance * p).toFixed(1) + 'px');
-    } else track?.style.removeProperty('--x');
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
 
   if (reduced) { $$('[data-count]').forEach(count); return; }
+
+  /* reel: clone the items once so the CSS loop is seamless; play clips only while on screen */
+  const reel = $('[data-reel]'), reelTrack = $('.reel-track');
+  if (reel && reelTrack) {
+    [...reelTrack.children].forEach(item => { const c = item.cloneNode(true); c.setAttribute('aria-hidden', 'true'); reelTrack.append(c); });
+    const clips = $$('video', reelTrack);
+    new IntersectionObserver(([e]) => clips.forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(reel);
+  }
   root.classList.add('js-motion');
 
   /* split headings into words that rise into place */

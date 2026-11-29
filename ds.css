@@ -92,8 +92,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kicker{font-size:14px;color:var(--muted)}
 .hero h1{margin:22px 0 40px}
 .hero-row{display:grid;grid-template-columns:minmax(0,560px) auto;justify-content:space-between;align-items:end;gap:32px}
-.hero-shot{width:min(1400px,100% - 48px);margin:80px auto 0;perspective:1600px}
-.hero-shot img{width:100%;height:auto;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px var(--line-2);transform-origin:50% 0;transform:rotateX(var(--tilt,0deg)) scale(var(--sc,1));will-change:transform}
+.hero-shot{width:min(1400px,100% - 48px);margin:80px auto 0}
+.hero-shot img{width:100%;height:auto;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px var(--line-2)}
 
 /* ---------- story ---------- */
 .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
@@ -164,18 +164,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 .st.now{color:var(--text)}.st.now::before{background:var(--accent);box-shadow:none}
 .st.later{color:var(--dim)}.st.later::before{box-shadow:inset 0 0 0 1.5px var(--dim)}
 
-/* ---------- screens (pinned horizontal) ---------- */
-.screens{position:relative;height:300vh;border-top:1px solid var(--line)}
-.screens-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+/* ---------- screens (auto-looping reel) ---------- */
+.screens{border-top:1px solid var(--line)}
 .screens .head{margin-bottom:48px}
-.screens-track{display:flex;gap:32px;padding-left:max(24px,(100% - var(--wrap)) / 2);transform:translate3d(var(--x,0),0,0);will-change:transform}
-.screens-track figure{flex:none;width:min(64vw,900px);margin:0}
-.screens-track img{width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--line-2)}
-.screens-track figcaption{margin-top:16px;font-size:15px;color:var(--muted)}
-.screens-track figcaption b{margin-right:12px;color:var(--text)}
-.screens-track .phones{width:min(40vw,560px)}
-.phones>div{display:flex;gap:20px;aspect-ratio:1.78;align-items:center}
-.phones>div img{width:auto;height:100%;border-radius:20px}
+.reel{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.reel-track{display:flex;gap:32px;width:max-content;animation:reel var(--reel-time,90s) linear infinite}
+.reel:hover .reel-track,.reel:focus-within .reel-track{animation-play-state:paused}
+@keyframes reel{to{transform:translate3d(calc(-50% - 16px),0,0)}}
+.reel-track figure{flex:none;width:min(56vw,760px);margin:0}
+.reel-track img,.reel-track video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 0 0 1px var(--line-2);background:var(--surface)}
+.reel-track figcaption{margin-top:16px;font-size:15px;color:var(--muted)}
+.reel-track figcaption b{margin-right:12px;color:var(--text)}
+.reel-track .phones{width:auto}
+.reel-track .phones>div{display:flex;gap:16px;height:calc(min(56vw,760px) * .625)}
+.reel-track .phones img{width:auto;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:20px}
 
 /* ---------- demo ---------- */
 .film{margin:0;transform:scale(var(--fs,.92));transform-origin:50% 0}
@@ -247,11 +249,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   .panel{height:360px;margin:0 auto}
   .scene-call{padding-top:16px;gap:12px}.call-face{width:96px;height:96px}
   .beat{min-height:44vh}
-  .screens{height:auto;padding-block:var(--s9)}
-  .screens-pin{position:static;height:auto}
-  .screens-track{transform:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:24px;scrollbar-width:none}
-  .screens-track figure{width:82vw;scroll-snap-align:start}
-  .screens-track .phones{width:70vw}
+  .reel-track{gap:16px}
+  .reel-track figure{width:82vw}
+  .reel-track .phones>div{height:calc(82vw * .625)}
   .cta-box{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -269,7 +269,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important;scroll-behavior:auto!important}
-  .film,.hero-shot img{transform:none}
+  .film{transform:none}
+  .reel{overflow-x:auto;mask-image:none}
+  .reel-track{animation:none}
   .msg.typing{display:none}
 }
 

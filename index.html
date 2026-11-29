@@ -5,7 +5,7 @@
 <meta property="og:title" content="vfriend — 나를 기억하는 AI 친구 · BeeRFriend"><meta property="og:type" content="website"><meta property="og:description" content="자기만의 성격과 일상을 가진 AI 친구와 메시지를 주고받고, 목소리로 통화하세요. 나눈 이야기를 기억하는 AI 컴패니언 vfriend, BeeRFriend가 만듭니다.">
 <meta property="og:image" content="https://beerfriend.co/assets/demo-poster.jpg"><meta name="twitter:card" content="summary_large_image"><title>vfriend — 나를 기억하는 AI 친구 · BeeRFriend</title>
 <link rel="icon" href="/assets/beerfriend-mark.png"><link rel="preload" href="/assets/fonts/Paperlogy-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Paperlogy-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ds.css?v=4d645484b792"><script src="/main.js?v=1d9bb82cb5bd" defer></script><script src="/video.js?v=cf1a61b54cd7" defer></script><link rel="canonical" href="https://beerfriend.co/"><meta property="og:url" content="https://beerfriend.co/"></head>
+<link rel="stylesheet" href="/ds.css?v=517048d72af5"><script src="/main.js?v=1b47e07e4c84" defer></script><script src="/video.js?v=cf1a61b54cd7" defer></script><link rel="canonical" href="https://beerfriend.co/"><meta property="og:url" content="https://beerfriend.co/"></head>
 <body class="home-page"><a class="skip-link" href="#main">본문으로 바로가기</a><div class="progress" aria-hidden="true"></div>
 <header class="site-header"><div class="nav-shell wrap"><a class="company-logo" href="./" aria-label="BeeRFriend 홈"><img src="/assets/beerfriend-dark.svg" alt="BeeRFriend" width="178" height="57"></a><nav class="desktop-nav" aria-label="주 메뉴"><a href="#story">사용 흐름</a><a href="#status">제품 현황</a><a href="#demo">시연</a><a href="#business">비즈니스</a><a href="#team">팀</a></nav><a class="nav-cta" href="apply.html">공동창업자 지원 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button></div><nav id="mobile-nav" aria-label="모바일 메뉴" hidden><a href="#story">사용 흐름</a><a href="#status">제품 현황</a><a href="#demo">시연</a><a href="#business">비즈니스</a><a href="#team">팀</a><a class="nav-cta" href="apply.html">공동창업자 지원 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></nav></header>
 <main id="main">
@@ -22,7 +22,7 @@
         </div>
       </div>
     </div>
-    <figure class="hero-shot" data-shot>
+    <figure class="hero-shot">
       <img src="/assets/product-chat.jpg" width="1560" height="780" alt="vfriend에서 모아에게 메시지를 보내는 실제 대화 화면" fetchpriority="high">
     </figure>
   </section>
@@ -116,17 +116,25 @@
     </div>
   </section>
 
-  <!-- SCREENS: pinned horizontal gallery -->
-  <section class="screens" id="screens" aria-labelledby="screens-title">
-    <div class="screens-pin">
-      <div class="wrap head split">
-        <p class="label">화면</p>
+  <!-- SCREENS: auto-looping reel of real demo-build screens -->
+  <section class="section screens" id="screens" aria-labelledby="screens-title">
+    <div class="wrap head split">
+      <p class="label">화면</p>
+      <div>
         <h2 id="screens-title" class="h2" data-split>시연 빌드 화면 그대로.</h2>
+        <p class="sub" data-reveal>목업이 아니라 지금 돌아가는 시연 빌드를 그대로 녹화했습니다. 마우스를 올리면 멈춥니다.</p>
       </div>
-      <div class="screens-track">
+    </div>
+    <div class="reel" data-reel>
+      <div class="reel-track">
+        <figure><video src="/assets/demo/discover.mp4" poster="/assets/demo/discover.jpg" width="1200" height="750" muted loop playsinline preload="none" aria-label="발견 화면을 스크롤하는 시연 빌드 녹화"></video><figcaption><b>발견</b>오리지널 친구와 새 세계관을 둘러봅니다.</figcaption></figure>
         <figure><img src="/assets/product-chat.jpg" width="1560" height="780" alt="모아와의 대화 화면" loading="lazy"><figcaption><b>대화</b>관계 진행도와 친구의 일하는 시간을 한 화면에서.</figcaption></figure>
+        <figure><video src="/assets/demo/worlds.mp4" poster="/assets/demo/worlds.jpg" width="1200" height="750" muted loop playsinline preload="none" aria-label="세계관 목록을 스크롤하는 시연 빌드 녹화"></video><figcaption><b>세계관</b>친구와 함께 떠날 배경을 고릅니다.</figcaption></figure>
         <figure><img src="/assets/product-call.jpg" width="1560" height="780" alt="모아와의 음성 통화 화면" loading="lazy"><figcaption><b>통화</b>채팅에서 들은 보리차 얘기를 먼저 꺼내는 모아.</figcaption></figure>
+        <figure><video src="/assets/demo/character.mp4" poster="/assets/demo/character.jpg" width="1200" height="750" muted loop playsinline preload="none" aria-label="모아 프로필 화면을 스크롤하는 시연 빌드 녹화"></video><figcaption><b>프로필</b>성격, 말투, 목소리를 미리 보고 첫인사를 보냅니다.</figcaption></figure>
         <figure class="phones"><div><img src="/assets/product-mobile.png" width="390" height="844" alt="모바일 대화 화면" loading="lazy"><img src="/assets/product-call-mobile.png" width="390" height="844" alt="모바일 통화 화면" loading="lazy"></div><figcaption><b>모바일</b>같은 친구, 같은 기억.</figcaption></figure>
+        <figure><video src="/assets/demo/create.mp4" poster="/assets/demo/create.jpg" width="1200" height="750" muted loop playsinline preload="none" aria-label="만들기 화면을 스크롤하는 시연 빌드 녹화"></video><figcaption><b>만들기</b>캐릭터와 세계관을 직접 만듭니다.</figcaption></figure>
+        <figure><img src="/assets/demo/pricing.jpg" width="1200" height="750" alt="젤링 요금 화면" loading="lazy"><figcaption><b>젤링</b>요청 종류별 젤링 사용량을 그대로 공개합니다.</figcaption></figure>
       </div>
     </div>
   </section>
