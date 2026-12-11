@@ -23,7 +23,7 @@
   const navIO = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) navLinks.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean).forEach(s => navIO.observe(s));
+  $$('main > section[id]').forEach(s => navIO.observe(s));
 
   /* story: each text beat drives the sticky panel scene (also with reduced motion) */
   const beats = $$('.beat'), scenes = $$('.scene');
