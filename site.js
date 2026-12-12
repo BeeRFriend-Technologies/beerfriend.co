@@ -1,25 +1,44 @@
+// 움직임만 맡는다. 이 파일이 없어도 내용과 문의 양식은 그대로 동작한다
 (() => {
-  'use strict';
-  const button = document.querySelector('.menu-toggle');
-  const menu = document.querySelector('#mobile-nav');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  function closeMenu() {
-    if (!button || !menu) return;
-    button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-label', '메뉴 열기'); menu.hidden = true;
+  const $ = id => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // 첫 화면: 보일 때만 돌고, 누르면 멈춘다
+  const scene = $('scene'), pause = $('pause');
+  let stopped = still;
+  const mark = () => { pause.classList.toggle('stopped', stopped); pause.ariaLabel = stopped ? '영상 재생' : '영상 멈춤'; };
+  pause.hidden = false;
+  mark();
+  pause.onclick = () => { stopped = !stopped; mark(); stopped ? scene.pause() : scene.play(); };
+  new IntersectionObserver(([e]) => { e.isIntersecting && !stopped ? scene.play().catch(() => {}) : scene.pause(); }).observe(scene);
+
+  // 제휴 조건: 선이 그어지고 80까지 센다
+  const terms = $('terms'), share = $('share');
+  if (!still && terms.getBoundingClientRect().top > innerHeight * .65) {
+    terms.classList.add('wait');
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      terms.classList.remove('wait');
+      const from = performance.now();
+      requestAnimationFrame(function tick(now) {
+        const t = Math.min(1, Math.max(0, now - from) / 1100);
+        share.textContent = Math.round(80 * (1 - (1 - t) ** 4));
+        if (t < 1) requestAnimationFrame(tick);
+      });
+    }, { threshold: .35 });
+    seen.observe(terms);
   }
-  button?.addEventListener('click', event => {
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    button.setAttribute('aria-expanded', String(open)); button.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); menu.hidden = !open;
-    menu.getAnimations().forEach(animation => animation.cancel());
-    if(open && !reduceMotion.matches && event.detail) menu.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'});
-  });
-  menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Tab') document.documentElement.dataset.keyboard = '';
-    if (event.key === 'Escape' && menu && !menu.hidden) {closeMenu(); button.focus();}
-  });
-  document.addEventListener('pointerdown', () => delete document.documentElement.dataset.keyboard);
-  document.addEventListener('click', event => {if(menu && !menu.hidden && !event.target.closest('.site-header')) closeMenu();});
-  matchMedia('(min-width:901px)').addEventListener('change', event => {if(event.matches)closeMenu();});
-  const year = document.querySelector('#current-year'); if(year)year.textContent=String(new Date().getFullYear());
+
+  // 시연 영상: 휴대폰에서는 화면 가득 연다
+  const film = $('film'), play = $('play');
+  film.controls = false;
+  play.hidden = false;
+  play.onclick = () => {
+    play.hidden = true;
+    film.controls = true;
+    film.play();
+    film.focus();
+    if (innerWidth < 761) film.requestFullscreen?.().catch(() => {});
+  };
 })();
