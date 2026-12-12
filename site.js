@@ -1,0 +1,44 @@
+// 움직임만 맡는다. 이 파일이 없어도 내용과 문의 양식은 그대로 동작한다
+(() => {
+  const $ = id => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // 첫 화면: 보일 때만 돌고, 누르면 멈춘다
+  const scene = $('scene'), pause = $('pause');
+  let stopped = still;
+  const mark = () => { pause.classList.toggle('stopped', stopped); pause.ariaLabel = stopped ? '영상 재생' : '영상 멈춤'; };
+  pause.hidden = false;
+  mark();
+  pause.onclick = () => { stopped = !stopped; mark(); stopped ? scene.pause() : scene.play(); };
+  new IntersectionObserver(([e]) => { e.isIntersecting && !stopped ? scene.play().catch(() => {}) : scene.pause(); }).observe(scene);
+
+  // 제휴 조건: 선이 그어지고 80까지 센다
+  const terms = $('terms'), share = $('share');
+  if (!still && terms.getBoundingClientRect().top > innerHeight * .65) {
+    terms.classList.add('wait');
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      terms.classList.remove('wait');
+      const from = performance.now();
+      requestAnimationFrame(function tick(now) {
+        const t = Math.min(1, Math.max(0, now - from) / 1100);
+        share.textContent = Math.round(80 * (1 - (1 - t) ** 4));
+        if (t < 1) requestAnimationFrame(tick);
+      });
+    }, { threshold: .35 });
+    seen.observe(terms);
+  }
+
+  // 시연 영상: 휴대폰에서는 화면 가득 연다
+  const film = $('film'), play = $('play');
+  film.controls = false;
+  play.hidden = false;
+  play.onclick = () => {
+    play.hidden = true;
+    film.controls = true;
+    film.play();
+    film.focus();
+    if (innerWidth < 761) film.requestFullscreen?.().catch(() => {});
+  };
+})();
