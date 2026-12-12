@@ -5,7 +5,7 @@
 <meta property="og:title" content="BeeRFriend · IP사를 위한 AI 캐릭터 전용 플랫폼"><meta property="og:type" content="website"><meta property="og:description" content="팬이 귀사의 캐릭터와 대화하고 통화하는 전용 플랫폼을 구축비 없이 만들고 운영합니다. 순수익의 80%는 귀사의 몫입니다.">
 <meta property="og:image" content="https://beerfriend.co/assets/demo-poster.jpg"><meta name="twitter:card" content="summary_large_image"><title>BeeRFriend · IP사를 위한 AI 캐릭터 전용 플랫폼</title>
 <link rel="icon" href="/assets/beerfriend-mark.png"><link rel="preload" href="/assets/fonts/Paperlogy-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Paperlogy-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ds.css?v=6cc966523562"><script src="/main.js?v=ee4a03bd8356" defer></script><script src="/video.js?v=cf1a61b54cd7" defer></script><link rel="canonical" href="https://beerfriend.co/"><meta property="og:url" content="https://beerfriend.co/"></head>
+<link rel="stylesheet" href="/ds.css?v=6cc966523562"><script src="/main.js?v=ee4a03bd8356" defer></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script src="/inquiry.js" defer></script><script src="/video.js?v=cf1a61b54cd7" defer></script><link rel="canonical" href="https://beerfriend.co/"><meta property="og:url" content="https://beerfriend.co/"></head>
 <body class="home-page"><a class="skip-link" href="#main">본문으로 바로가기</a><div class="progress" aria-hidden="true"></div>
 <header class="site-header"><div class="nav-shell wrap"><a class="company-logo" href="./" aria-label="BeeRFriend 홈"><img src="/assets/beerfriend-dark.svg" alt="BeeRFriend" width="178" height="57"></a><nav class="desktop-nav" aria-label="주 메뉴"><a href="#offer">제안</a><a href="#story">팬 경험</a><a href="#demo">시연</a><a href="#process">진행</a><a href="#trust">원작 보호</a><a href="#team">팀</a></nav><a class="nav-cta" href="#contact">제휴 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button></div><nav id="mobile-nav" aria-label="모바일 메뉴" hidden><a href="#offer">제안</a><a href="#story">팬 경험</a><a href="#demo">시연</a><a href="#process">진행</a><a href="#trust">원작 보호</a><a href="#team">팀</a><a class="nav-cta" href="#contact">제휴 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></nav></header>
 <main id="main">
@@ -260,22 +260,19 @@
         <p>남겨 주신 메일로 담당자가 답장드립니다. 미팅은 방문과 화상 모두 가능합니다.</p>
         <a href="mailto:hello@beerfriend.co">hello@beerfriend.co</a>
       </div>
-      <form id="inquiry-form" action="https://formsubmit.co/hello@beerfriend.co" method="POST">
-        <input type="hidden" name="_subject" value="[BeeRFriend] 제휴 문의"><input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://beerfriend.co/thanks.html">
-        <input type="hidden" name="_autoresponse" value="BeeRFriend에 제휴를 문의해 주셔서 감사합니다. 남겨 주신 내용을 살펴보고 담당자가 답장드리겠습니다. 아래에 보내신 내용의 사본을 함께 보내드립니다. BeeRFriend 드림">
-        <div class="form-honey" aria-hidden="true"><label for="inquiry-website">이 항목은 비워 주세요</label><input id="inquiry-website" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+      <form id="inquiry-form" action="https://t.beerfriend.co/api/inquiry" method="POST">
         <fieldset class="application-group"><legend>회사와 담당자</legend>
-          <div class="form-field"><label for="inquiry-company">회사명</label><input id="inquiry-company" name="회사명" autocomplete="organization" required maxlength="120" placeholder="회사 이름을 입력해 주세요"></div>
+          <div class="form-field"><label for="inquiry-company">회사명</label><input id="inquiry-company" name="company" autocomplete="organization" required maxlength="120" placeholder="회사 이름을 입력해 주세요"></div>
           <div class="form-row"><div class="form-field"><label for="inquiry-name">담당자 이름</label><input id="inquiry-name" name="name" autocomplete="name" required maxlength="60" placeholder="이름을 입력해 주세요"></div><div class="form-field"><label for="inquiry-email">이메일</label><input id="inquiry-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@company.com"></div></div>
         </fieldset>
         <fieldset class="application-group"><legend>작품과 문의</legend>
-          <div class="form-field"><label for="inquiry-ip">보유 IP <span>선택</span></label><input id="inquiry-ip" name="보유 IP" maxlength="300" placeholder="작품명과 캐릭터 이름을 적어 주세요"></div>
-          <div class="form-field"><label for="inquiry-message">문의 내용</label><textarea id="inquiry-message" name="문의 내용" required maxlength="3000" rows="5" placeholder="궁금하신 점이나 원하시는 진행 방식을 적어 주세요"></textarea></div>
+          <div class="form-field"><label for="inquiry-ip">보유 IP <span>선택</span></label><input id="inquiry-ip" name="ip" maxlength="300" placeholder="작품명과 캐릭터 이름을 적어 주세요"></div>
+          <div class="form-field"><label for="inquiry-message">문의 내용</label><textarea id="inquiry-message" name="message" required maxlength="3000" rows="5" placeholder="궁금하신 점이나 원하시는 진행 방식을 적어 주세요"></textarea></div>
         </fieldset>
-        <label class="form-consent" for="inquiry-consent"><input id="inquiry-consent" name="개인정보 동의" type="checkbox" required value="제휴 검토와 회신을 위한 개인정보 수집에 동의"><span>회사명, 담당자 이름, 이메일과 문의 내용을 제휴 검토와 회신에 쓰는 데 동의합니다. 문의를 마친 뒤 1년 동안 보관하고 지웁니다.</span></label>
-        <p class="form-note">보내기를 누른 뒤 스팸 방지 확인을 마치면 접수됩니다. 문의는 FormSubmit을 거쳐 회사 메일로 전달되고, 적어 주신 이메일로 사본을 보내드립니다.</p>
+        <label class="form-consent" for="inquiry-consent"><input id="inquiry-consent" name="agree" type="checkbox" required><span>회사명, 담당자 이름, 이메일과 문의 내용을 제휴 검토와 회신에 쓰는 데 동의합니다. 문의를 마친 뒤 1년 동안 보관하고 지웁니다.</span></label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGqt4lD2poAf-8Fk" data-theme="dark" data-language="ko"></div>
         <button class="btn btn-primary" type="submit">문의 보내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <p class="form-status" id="inquiry-status" role="alert"></p>
       </form>
     </div>
   </section>
