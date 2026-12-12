@@ -1,6 +1,6 @@
 /* 글꼴: page는 페이지에 쓰인 글자만, input은 나머지 한글로 문의 칸에 입력할 때만 받는다 */
 @font-face{font-family:Pretendard;font-weight:400 700;font-display:swap;src:url(/assets/fonts/Pretendard-input.woff2) format("woff2");unicode-range:U+3001-3163,U+AC00-D7A3}
-@font-face{font-family:Pretendard;font-weight:400 700;font-display:swap;src:url(/assets/fonts/Pretendard-page.woff2) format("woff2");unicode-range:U+20-7E,U+AC00,U+AC04,U+AC10,U+AC1C,U+AC74,U+AC80,U+ACA8,U+ACE0,U+ACF5,U+ACFC,U+AD00,U+AD6C-AD6D,U+AD8C,U+ADC0,U+ADF8,U+AE30,U+AE40,U+AE4C,U+B0A8,U+B0B4,U+B144,U+B204,U+B274,U+B294,U+B2C8,U+B2E4,U+B2F4-B2F5,U+B2F9,U+B300,U+B370,U+B3C4,U+B3CC,U+B3D9,U+B418,U+B41C,U+B450,U+B4A4,U+B4DC-B4DD,U+B4E4,U+B54C,U+B78C,U+B85C,U+B974,U+B97C,U+B984,U+B9AC-B9AD,U+B9BD,U+B9C8,U+B9CC,U+B9E1,U+BA48,U+BA54,U+BA74,U+BA85,U+BAA8,U+BAAB,U+BABB,U+BB38,U+BC14,U+BC1B,U+BC88,U+BC95,U+BCF4,U+BCF8,U+BE44,U+C0AC,U+C0C1,U+C0DD,U+C11C,U+C120,U+C124,U+C138,U+C13C,U+C194,U+C218,U+C21C,U+C2A4,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C4F0,U+C4F8,U+C544,U+C548,U+C54A,U+C591,U+C5B4,U+C5C6,U+C5C8,U+C5D0,U+C5F0,U+C601,U+C640,U+C694,U+C6A9,U+C6B4,U+C6C0-C6C1,U+C6D0,U+C73C,U+C740,U+C744,U+C758,U+C774-C775,U+C778,U+C77C,U+C784-C785,U+C788,U+C790-C791,U+C7A5,U+C7AC,U+C811,U+C81C,U+C870,U+C8FC,U+C900,U+C911,U+C9C0-C9C1,U+C9C4,U+CCAB,U+CD08,U+CD95,U+CD98,U+CDA4,U+CE5C,U+CE90,U+CF58,U+D070,U+D0DD,U+D130,U+D1A0,U+D1B5,U+D30C,U+D32C,U+D398,U+D3F0,U+D488,U+D558-D559,U+D55C,U+D569,U+D588,U+D648,U+D654,U+D68C,U+D734}
+@font-face{font-family:Pretendard;font-weight:400 700;font-display:swap;src:url(/assets/fonts/Pretendard-page.woff2) format("woff2");unicode-range:U+20-7E,U+B7,U+AC00-AC01,U+AC04,U+AC10,U+AC19,U+AC1C,U+AC70,U+AC74,U+AC80,U+AC83,U+AC8C,U+ACA8,U+ACC4,U+ACE0,U+ACF3,U+ACF5,U+ACFC,U+AD00,U+AD11,U+AD6C-AD6D,U+AD8C,U+ADC0,U+ADF8,U+AE00,U+AE30,U+AE34,U+AE40-AE41,U+AE4C,U+B00C,U+B05D,U+B098,U+B09C,U+B0A0,U+B0A8-B0A9,U+B0B4,U+B0B8,U+B0C5,U+B0C8,U+B0E5,U+B108,U+B137,U+B144,U+B155,U+B204,U+B274,U+B294,U+B298,U+B2C8,U+B2E4,U+B2F4-B2F5,U+B2F9,U+B300,U+B358,U+B370,U+B3C4-B3C5,U+B3CC,U+B3D9,U+B418,U+B41C,U+B429,U+B450,U+B4A4,U+B4DC-B4DD,U+B4E0,U+B4E4,U+B530,U+B54C,U+B560,U+B610,U+B73B,U+B77C,U+B78C,U+B798,U+B7A8,U+B80C,U+B824-B825,U+B85C-B85D,U+B8E8,U+B974,U+B978,U+B97C,U+B984-B985,U+B9AC-B9AD,U+B9BD,U+B9C1,U+B9C8,U+B9CC,U+B9E1,U+BA48,U+BA54,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BAAB,U+BABB,U+BB34,U+BB38,U+BBF8,U+BC14,U+BC16,U+BC1B-BC1C,U+BC29,U+BC88,U+BC95,U+BCA0,U+BCF4,U+BCF8,U+BCFC,U+BD80,U+BD84,U+BE0C,U+BE44,U+C0AC-C0AD,U+C0C1,U+C0C8,U+C0DD,U+C11C,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C154,U+C18C-C18D,U+C1A1,U+C218,U+C21C,U+C2A4,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C4F0,U+C4F8,U+C544,U+C548,U+C54A,U+C54C,U+C554,U+C57C,U+C591,U+C598,U+C5B4,U+C5B8,U+C5C5-C5C6,U+C5C8,U+C5D0,U+C5EC,U+C5F0,U+C601,U+C624,U+C640,U+C678,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6C0-C6C1,U+C6D0,U+C6D4,U+C704,U+C73C,U+C740,U+C744,U+C758,U+C774-C775,U+C778,U+C77C,U+C784-C785,U+C788,U+C790-C791,U+C794,U+C7A5,U+C7AC,U+C7C1,U+C800-C801,U+C804,U+C811,U+C815,U+C81C,U+C870,U+C88B,U+C8FC,U+C900,U+C911,U+C918,U+C9C0-C9C1,U+C9C4,U+C9D1,U+C9DC,U+CC28,U+CC98,U+CC9C,U+CCAB,U+CCAD,U+CD08,U+CD95,U+CD98,U+CDA4-CDA5,U+CE58,U+CE5C,U+CE68,U+CE90,U+CFE0,U+D06C,U+D070,U+D0A4,U+D0DD,U+D130,U+D1A0,U+D1B5,U+D2B8,U+D300,U+D30C,U+D32C,U+D398,U+D3B8,U+D3F0,U+D488,U+D504,U+D544,U+D558-D559,U+D55C,U+D568-D569,U+D574,U+D588,U+D638,U+D648,U+D654-D655,U+D68C,U+D734,U+D788}
 
 /* 바탕, 글자, 주황. 주황은 제휴소개서에서 가져온 색이다 */
 :root{--ink:#17181a;--sub:#5c5f66;--line:#dcdde0;--gray:#f5f5f3;--orange:#ff5a1f;--edge:max(24px,calc((100vw - 1200px)/2));--ease:cubic-bezier(.16,1,.3,1)}
@@ -95,6 +95,19 @@ footer a:hover{color:var(--ink);text-decoration-color:currentColor}
 .done{display:grid;place-content:center;justify-items:center;gap:20px;min-height:calc(100svh - 240px);padding:80px 24px;text-align:center}
 .done p{max-width:34em;color:var(--sub)}
 
+/* 글로 된 페이지 */
+.doc{max-width:808px;margin:0 auto;padding:72px 24px 120px}
+.doc h1{font-size:clamp(34px,3.4vw,48px)}
+.doc h1+p{margin-top:14px;color:var(--sub)}
+.doc h2{margin:64px 0 16px;font-size:26px}
+.doc h3{margin:32px 0 10px;font-size:18px;font-weight:600}
+.doc p+p,.doc dl+p,.doc p+dl{margin-top:16px}
+.doc dl{display:grid;grid-template-columns:128px 1fr;font-size:17px}
+.doc :is(dt,dd){margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.doc dt{padding-right:16px;color:var(--sub)}
+.doc form{margin-top:48px}
+.doc a,.agree a{text-underline-offset:4px}
+
 /* 움직임. 꺼져 있어도 내용은 모두 보인다 */
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
@@ -128,5 +141,6 @@ footer a:hover{color:var(--ink);text-decoration-color:currentColor}
   .terms{padding:88px 24px}.terms li{padding:24px 0}
   .demo{padding:80px 16px}.film{margin-top:36px;border-radius:12px}.play{width:64px;height:64px}.play svg{width:28px}
   .contact{padding:88px 24px}form .half{grid-column:1/-1}form .button{width:100%}
+  .doc{padding:48px 24px 88px}.doc dl{grid-template-columns:104px 1fr;font-size:16px}
   footer{flex-direction:column;padding-top:32px}footer>ul+p{margin-left:0}
 }

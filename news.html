@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소식 메일 | BeeRFriend</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/beerfriend-mark.png">
+<link rel="stylesheet" href="/style.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/inquiry.js" defer></script>
+<script src="/visit.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><img src="/assets/beerfriend.svg" width="165" height="25" alt="BeeRFriend"></a></header>
+<main class="doc">
+  <h1>소식 메일</h1>
+  <p>새 캐릭터와 서비스 소식을 이메일로 보내 드립니다.</p>
+  <form action="https://t.beerfriend.co/api/subscribe" method="POST" data-done="입력하신 주소로 확인 메일을 보냅니다. 메일에서 '구독 확인'을 누르시면 신청이 끝납니다. 이미 구독하신 주소에는 보내지 않습니다.">
+    <label>이메일<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label class="agree"><input name="privacy" type="checkbox" required><span>[필수] 개인정보 수집·이용 동의. 이메일을 소식 메일 발송에 쓰고, 수신을 거부하시면 바로 지웁니다. 동의하지 않으셔도 되지만 구독하실 수 없습니다. 만 14세 이상만 신청하실 수 있습니다. <a href="/privacy">개인정보 처리방침</a></span></label>
+    <label class="agree"><input name="ad" type="checkbox" required><span>[필수] 광고성 정보 수신 동의. BeeRFriend가 새 캐릭터와 서비스 소식을 이메일로 보냅니다. 언제든지 수신을 거부하실 수 있습니다.</span></label>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGqt4lD2poAf-8Fk" data-theme="light" data-language="ko"></div>
+    <button class="button" type="submit">구독 신청</button>
+    <p class="status" role="alert"></p>
+  </form>
+</main>
+<footer><p class="links"><a href="mailto:hello@beerfriend.co">hello@beerfriend.co</a><a href="https://vfriend.site">vfriend.site</a><a href="/privacy">개인정보 처리방침</a></p></footer>
+</body>
+</html>
