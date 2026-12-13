@@ -1,6 +1,11 @@
 // 움직임만 맡는다. 이 파일이 없어도 내용과 문의 양식은 그대로 동작한다
 (() => {
   const $ = id => document.getElementById(id);
+  // 휴대폰 메뉴: 같은 페이지 안으로 옮겨 가면 닫는다
+  const menu = $('menu');
+  menu.onclick = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+  if (!$('scene')) return;
+
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   // 첫 화면: 보일 때만 돌고, 누르면 멈춘다
