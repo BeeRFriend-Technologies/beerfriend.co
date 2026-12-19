@@ -128,7 +128,8 @@ form .button{justify-self:start}
 
 /* 회사 */
 footer{display:flex;flex-wrap:wrap;gap:14px 40px;padding:36px var(--edge) 48px;border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
-footer .links{display:flex;flex-wrap:wrap;gap:6px 24px}
+footer .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+footer .li{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:8px}
 footer>.links+p{margin-left:auto}
 footer a{text-decoration-color:#b5b7bc;text-underline-offset:4px}
 footer a:hover{color:var(--ink);text-decoration-color:currentColor}
