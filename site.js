@@ -17,22 +17,26 @@
   pause.onclick = () => { stopped = !stopped; mark(); stopped ? scene.pause() : scene.play(); };
   new IntersectionObserver(([e]) => { e.isIntersecting && !stopped ? scene.play().catch(() => {}) : scene.pause(); }).observe(scene);
 
-  // 제휴 조건: 선이 그어지고 80까지 센다
-  const terms = $('terms'), share = $('share');
+  // 제휴 조건: 선이 그어진다
+  const terms = $('terms');
   if (!still && terms.getBoundingClientRect().top > innerHeight * .65) {
     terms.classList.add('wait');
     const seen = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       seen.disconnect();
       terms.classList.remove('wait');
-      const from = performance.now();
-      requestAnimationFrame(function tick(now) {
-        const t = Math.min(1, Math.max(0, now - from) / 1100);
-        share.textContent = Math.round(80 * (1 - (1 - t) ** 4));
-        if (t < 1) requestAnimationFrame(tick);
-      });
     }, { threshold: .35 });
     seen.observe(terms);
+  }
+
+  // 스크롤: 아래에 있는 것들은 들어올 때 올라온다
+  if (!still) {
+    const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('below'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-reveal] :is(h2,li), .lead, .market li, .fresh, .team li').forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('rise', 'below');
+      rise.observe(el);
+    });
   }
 
   // 나머지 영상: 화면에 들어오면 돌고 벗어나면 멈춘다
