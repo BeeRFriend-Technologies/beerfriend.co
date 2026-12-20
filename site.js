@@ -35,15 +35,10 @@
     seen.observe(terms);
   }
 
-  // 시연 영상: 휴대폰에서는 화면 가득 연다
-  const film = $('film'), play = $('play');
-  film.controls = false;
-  play.hidden = false;
-  play.onclick = () => {
-    play.hidden = true;
-    film.controls = true;
-    film.play();
-    film.focus();
-    if (innerWidth < 761) film.requestFullscreen?.().catch(() => {});
-  };
+  // 나머지 영상: 화면에 들어오면 돌고 벗어나면 멈춘다
+  const watch = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .35 });
+  document.querySelectorAll('video.loop').forEach(v => watch.observe(v));
+  // 시연 영상: 누르면 소리만 켜고 끈다
+  const film = $('film');
+  $('sound').onclick = () => { film.muted = !film.muted; film.play().catch(() => {}); };
 })();
