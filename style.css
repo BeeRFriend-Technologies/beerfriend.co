@@ -86,7 +86,7 @@ h2{font-size:clamp(28px,2.8vw,40px)}
 .film{display:block;width:100%;max-width:1000px;margin:40px auto 0;padding:0;border:0;border-radius:18px;overflow:hidden;background:#000;cursor:pointer}
 .film video{display:block;width:100%;height:auto}
 .visit{margin-top:32px;background:#fff;color:var(--ink)}.visit:hover{background:#e2e2df}
-.button img{width:28px;height:20px;margin-right:10px}
+.button img{width:24px;height:24px;margin-right:10px}
 
 /* 만드는 것: 카드가 차례로 앞 카드를 덮는다 */
 .make{padding-top:130px}
