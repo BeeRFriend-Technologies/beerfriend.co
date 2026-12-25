@@ -29,10 +29,21 @@
     seen.observe(terms);
   }
 
+  // 게임: 화면이 멈춰 선 동안 스크롤한 만큼 다음 장면으로 넘어간다
+  if (!still) {
+    const reel = document.querySelector('.shots'), shots = [...reel.children];
+    const turn = () => {
+      const at = (shots[0].offsetTop - reel.offsetTop) / (reel.offsetHeight - shots[0].offsetHeight) * shots.length;
+      shots.forEach((s, i) => s.classList.toggle('on', i <= at));
+    };
+    reel.classList.add('reel');
+    addEventListener('scroll', turn, { passive: true });
+  }
+
   // 스크롤: 아래에 있는 것들은 들어올 때 올라온다
   if (!still) {
     const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('below'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-    document.querySelectorAll('[data-reveal] :is(h2,li), .lead, .market li, .fresh, .team li').forEach(el => {
+    document.querySelectorAll('[data-reveal] :is(h2,li), .lead, .market li, .fresh, .intro, .shots img, .team li').forEach(el => {
       if (el.getBoundingClientRect().top < innerHeight) return;
       el.classList.add('rise', 'below');
       rise.observe(el);
